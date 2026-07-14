@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS Arcade - Online Gaming Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-animation"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎮</span> NEXUS
+      </a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+      </ul>
+      <button class="nav-profile" id="navProfile">
+        <div class="profile-avatar">?</div>
+        <span class="profile-name">Guest</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>NEXUS ARCADE</h1>
+    <p>Your ultimate gaming destination. Play classic games, beat high scores, and challenge your friends!</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Games</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statPlays">0</div>
+        <div class="stat-label">Your Plays</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="statScore">0</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES GRID -->
+  <section class="content" id="games">
+    <h2 class="section-title"><span class="emoji">🕹️</span> All Games</h2>
+    <div class="games-grid">
+      <a href="snake.html" class="game-card">
+        <div class="game-card-image snake">🐍</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Snake</h3>
+          <p class="game-card-desc">Guide the snake to eat food and grow longer. Don't hit the walls or yourself!</p>
+          <div class="game-card-tags">
+            <span class="tag tag-casual">Casual</span>
+            <span class="tag tag-single">Single Player</span>
+          </div>
+          <div class="game-card-highscore">High Score: <span id="hs-snake">---</span></div>
+        </div>
+      </a>
+
+      <a href="tictactoe.html" class="game-card">
+        <div class="game-card-image tictactoe">⭕</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Tic-Tac-Toe</h3>
+          <p class="game-card-desc">Classic X and O game. Challenge a friend on the same device!</p>
+          <div class="game-card-tags">
+            <span class="tag tag-casual">Casual</span>
+            <span class="tag tag-multiplayer">2 Players</span>
+          </div>
+          <div class="game-card-highscore">Wins: <span id="hs-tictactoe">---</span></div>
+        </div>
+      </a>
+
+      <a href="memory.html" class="game-card">
+        <div class="game-card-image memory">🧠</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Memory Match</h3>
+          <p class="game-card-desc">Flip cards and find matching pairs. Test your memory skills!</p>
+          <div class="game-card-tags">
+            <span class="tag tag-puzzle">Puzzle</span>
+            <span class="tag tag-single">Single Player</span>
+          </div>
+          <div class="game-card-highscore">Best (moves): <span id="hs-memory">---</span></div>
+        </div>
+      </a>
+
+      <a href="2048.html" class="game-card">
+        <div class="game-card-image g2048">🔢</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">2048</h3>
+          <p class="game-card-desc">Slide tiles and merge numbers to reach 2048. Addictive puzzle fun!</p>
+          <div class="game-card-tags">
+            <span class="tag tag-puzzle">Puzzle</span>
+            <span class="tag tag-single">Single Player</span>
+          </div>
+          <div class="game-card-highscore">High Score: <span id="hs-2048">---</span></div>
+        </div>
+      </a>
+
+      <a href="pong.html" class="game-card">
+        <div class="game-card-image pong">🏓</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Pong</h3>
+          <p class="game-card-desc">The classic arcade game! Two players battle it out with paddles.</p>
+          <div class="game-card-tags">
+            <span class="tag tag-arcade">Arcade</span>
+            <span class="tag tag-multiplayer">2 Players</span>
+          </div>
+          <div class="game-card-highscore">High Score: <span id="hs-pong">---</span></div>
+        </div>
+      </a>
+
+      <a href="minesweeper.html" class="game-card">
+        <div class="game-card-image minesweeper">💣</div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Minesweeper</h3>
+          <p class="game-card-desc">Uncover cells without hitting mines. A classic logic puzzle!</p>
+          <div class="game-card-tags">
+            <span class="tag tag-puzzle">Puzzle</span>
+            <span class="tag tag-single">Single Player</span>
+          </div>
+          <div class="game-card-highscore">Best Time: <span id="hs-minesweeper">---</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="content leaderboard-section" id="leaderboard">
+    <h2 class="section-title"><span class="emoji">🏆</span> Leaderboard</h2>
+    <div class="leaderboard">
+      <div class="leaderboard-tabs">
+        <button class="leaderboard-tab active" data-game="snake">🐍 Snake</button>
+        <button class="leaderboard-tab" data-game="memory">🧠 Memory</button>
+        <button class="leaderboard-tab" data-game="2048">🔢 2048</button>
+        <button class="leaderboard-tab" data-game="pong">🏓 Pong</button>
+        <button class="leaderboard-tab" data-game="minesweeper">💣 Mines</button>
+      </div>
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🎮 NEXUS Arcade &copy; 2026 — Built with pure HTML, CSS & JavaScript</p>
+  </footer>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <h2 class="modal-title">👤 Your Profile</h2>
+      <form id="createForm">
+        <div class="form-group">
+          <label>Enter your gamer name</label>
+          <input type="text" id="createName" placeholder="e.g. ProGamer99" maxlength="20" required>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn btn-primary">Let's Play!</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Init leaderboard and stats
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = App.getUser();
+      if (user) {
+        document.getElementById('statPlays').textContent = user.gamesPlayed || 0;
+        document.getElementById('statScore').textContent = user.totalScore || 0;
+      }
+
+      // Leaderboard tabs
+      const tabs = document.querySelectorAll('.leaderboard-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          App.renderLeaderboard(tab.dataset.game, 'leaderboardBody');
+        });
+      });
+
+      // Initial render
+      App.renderLeaderboard('snake', 'leaderboardBody');
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1af6ca78a509039',t:'MTc4NDAyMDU0Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
